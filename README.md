@@ -11,10 +11,6 @@ EaseLab 是一个基于 Electron + React + TypeScript 的桌面端实验报告�
 分层清晰、IPC 类型贯通、数据本地持久化、支持 LaTeX 公式与图片、导出 PDF / HTML / Markdown。
 
 ![对话主界面](docs/screenshots/chat-home.png)
-![报告列表](docs/screenshots/reports.png)
-![报告编辑](docs/screenshots/editor.png)
-![公式与图片](docs/screenshots/formula-editor.png)
-![导出效果](docs/screenshots/export-preview.png)
 
 ## 技术栈
 
@@ -474,8 +470,6 @@ src/
 
 ### 科学计算器
 
-![科学计算器](docs/screenshots/calculator.png)
-
 两种模式，同一套键位：
 
 | 模式 | 能力 |
@@ -492,8 +486,6 @@ src/
 - 结果按 12 位有效数字展示，`0.1+0.2` 显示 `0.3` 而不是 `0.30000000000000004`，过大过小自动切科学计数法。
 
 ### 数据记录库
-
-![数据记录库](docs/screenshots/data-pool.png)
 
 所有工具共用的数据池，也是它的管理界面：
 
@@ -513,8 +505,6 @@ src/
 
 ### 实验流程规划
 
-![实验流程规划](docs/screenshots/flow-planner.png)
-
 把「实验内容 / 要求 / 课本照片」变成一张能抄进报告的流程图：
 
 - **素材**：拖入或选择课本照片（PNG/JPG，落在数据目录 `attachments/toolbox/`，不进 localStorage）、
@@ -529,11 +519,7 @@ src/
 - **待接入**：真实语义理解（图片 OCR + 大模型规划）尚未接入。接入只需让模型输出同样的 `FlowPlan`，
   预览、编辑、导出全部复用现有链路。
 
-![步骤编辑](docs/screenshots/flow-planner-edit.png)
-
 ### 绘图与数据拟合
-
-![绘图与数据拟合](docs/screenshots/plotter.png)
 
 从数据到「能抄进报告的一张图 + 一段结论」，全程离线：
 
@@ -554,8 +540,6 @@ src/
   追加到所选段落，报告导出后依然清晰。
 - **回写数据池**：当前数据可一键存成一张数据集，供其他工具继续用。
 
-![深色主题](docs/screenshots/plotter-dark.png)
-
 技术要点：
 
 - `shared/fitting.ts` 是纯函数：线性与多项式走法方程 + 高斯消元；非线性模型用 Levenberg–Marquardt，
@@ -566,8 +550,6 @@ src/
 - 图幅跟随容器（`ResizeObserver`），按实际像素绘制而不是 CSS 缩放，刻度字号始终 1:1 可读。
 
 ### 常量库
-
-![常量库](docs/screenshots/constants.png)
 
 查常数、查元素原子量、把常用值存成自己的一份——内置数据全离线，联网只用来补充资料。
 
@@ -596,11 +578,7 @@ src/
 - 复制统一走 `window.api.app.copyText` → 主进程 `clipboard`：渲染进程的 `navigator.clipboard`
   依赖窗口焦点，失焦时会静默失败（自动化里就复现了）。
 
-![深色主题](docs/screenshots/constants-dark.png)
-
 ### 有效数字修约
-
-![有效数字修约](docs/screenshots/sigfig.png)
 
 先审位数、再改数字：把「这段文字里的数值合不合规」和「一键修约」放在同一屏，改与不改都能讲清依据。
 
@@ -624,8 +602,6 @@ src/
 
 ### 数据校检
 
-![数据校检](docs/screenshots/validator.png)
-
 一次跑七种判据，把「疑似坏点」和「确定要剔的点」分开，避免手一抖删掉正常数据。
 
 - **七种方法**：格拉布斯（可迭代剔除多个）、狄克逊（按 n 自动选 r10 / r11 / r21 / r22）、3σ 准则、四分位（1.5 IQR 围栏）、
@@ -643,8 +619,6 @@ src/
 - 判定阈值（α、共识数量、σ/IQR/MAD 倍数、跳变倍数、物理上下限）折叠在「判定参数」里，默认值覆盖绝大多数实验数据。
 
 ### MATLAB 建模与仿真
-
-![MATLAB 建模与仿真](docs/screenshots/matlab.png)
 
 接本机装好的 MATLAB，把建模与仿真当**项目**来管：脚本随手改、自动存，跑完出图出表，结果直接进报告。
 
@@ -692,8 +666,6 @@ src/
 
 新建项目向导：
 
-![新建 MATLAB 项目](docs/screenshots/matlab-new-project.png)
-
 技术要点：
 
 - 用户脚本原样存成 `runDir/main.m`，bootstrap（`easyreport_job.m`）先注入变量、`addpath` 运行目录，再 `run(...)` 它。
@@ -713,8 +685,6 @@ src/
 **给「接入 AI」留的口子**：项目是纯文件（`main.m` + `project.json` + `run.json`），AI 只要能读写数据目录，
 就能改脚本、跑实验、读结果；主进程已有 `matlab:list-projects` / `matlab:get-project` / `matlab:save-project` /
 `matlab:run` / `matlab:load-run` 这条不经过界面的完整闭环，之后接模型时不用再动数据层。
-
-![深色主题](docs/screenshots/matlab-dark.png)
 
 ## 基础工具（如何新增一个工具）
 
