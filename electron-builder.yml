@@ -1,0 +1,43 @@
+appId: com.easelab.app
+productName: EaseLab
+copyright: Copyright © 2026
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**
+  - package.json
+
+asar: true
+
+win:
+  # NSIS 的 MUI_ICON 只认真正的 .ico，因此这里用 build/icon.ico
+  # （由 build/icon.png 转换得到的 16/24/32/48/64/128/256 多尺寸图标）
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    # 免安装版：解压即用，适合放 U 盘或没管理员权限的机器
+    - target: zip
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  # 安装包与卸载器都用同一张图标（必须是 .ico）
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: EaseLab
+
+mac:
+  target: [dmg]
+  category: public.app-category.education
+
+linux:
+  target: [AppImage]
+  category: Education

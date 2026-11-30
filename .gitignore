@@ -1,0 +1,27 @@
+# 依赖
+node_modules/
+
+# 构建产物
+out/
+out.bak-*/
+dist/
+dist-r3/
+dist-release*/
+release/
+release-*/
+.prev-build/
+.vite/
+*.tsbuildinfo
+
+# 验证脚本与本地产物（打包自检、截图探针）
+.verify-*/
+.checkapp/
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+
+# 本地环境变量 / API Key
+.env
+.env.local

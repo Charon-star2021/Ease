@@ -1,0 +1,33 @@
+{
+  "name": "easelab",
+  "productName": "EaseLab",
+  "version": "1.0.2",
+  "private": true,
+  "description": "EaseLab - 基于 Electron 的桌面端实验报告与数据处理工作台",
+  "author": "EaseLab",
+  "main": "./out/main/index.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.web.json --composite false && tsc --noEmit -p tsconfig.node.json --composite false",
+    "preview:pack": "electron-vite build && electron-builder --dir",
+    "build:win": "electron-vite build && electron-builder --win nsis zip"
+  },
+  "dependencies": {
+    "katex": "^0.19.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

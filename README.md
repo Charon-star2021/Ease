@@ -5,12 +5,25 @@
 >
 > **EaseLab** 是 Ease 系列的第一款，专门负责**实验报告**：从原始数据、拍照录入、计算作图，
 > 一路到按模板成稿并导出 PDF / HTML / Markdown。系列后续产品会陆续放进这个仓库，
-> 各产品用 `Release` 的 tag 前缀区分（如 `easelab-v1.0.0`）。
+> 各产品用 `Release` 的 tag 前缀区分（如 `easelab-v1.0.2`）。
 
 EaseLab 是一个基于 Electron + React + TypeScript 的桌面端实验报告工作台，内置对话助手「小易」：三端（主进程 / 预加载 / 渲染进程）
 分层清晰、IPC 类型贯通、数据本地持久化、支持 LaTeX 公式与图片、导出 PDF / HTML / Markdown。
 
 ![对话主界面](docs/screenshots/chat-home.png)
+
+## 下载
+
+| 文件 | 用途 |
+| --- | --- |
+| [`EaseLab-1.0.2-x64.exe`](https://github.com/Charon-star2021/Ease/releases/download/easelab-v1.0.2/EaseLab-1.0.2-x64.exe) | 安装包，双击装完即用（推荐） |
+| [`EaseLab-1.0.2-x64.zip`](https://github.com/Charon-star2021/Ease/releases/download/easelab-v1.0.2/EaseLab-1.0.2-x64.zip) | 免安装版，解压即可运行 |
+| [`SHA256SUMS.txt`](https://github.com/Charon-star2021/Ease/releases/download/easelab-v1.0.2/SHA256SUMS.txt) | 两个安装包的校验和 |
+
+历史版本见 [Releases](https://github.com/Charon-star2021/Ease/releases)。
+
+> 未做代码签名，首次运行若提示「已保护你的电脑」，点「更多信息 → 仍要运行」。
+> 想改代码的看下一节从源码跑；只想要功能的下载 exe 就够了。
 
 ## 技术栈
 
@@ -869,3 +882,9 @@ npm run preview:pack  # 只解包到 release/win-unpacked，快速自检
 - [ ] 全文检索（切到 SQLite FTS）
 - [ ] 云同步 / 班级作业提交
 - [ ] 自动更新下载安装（当前「版本与更新」只做检查 + 跳下载页，接 electron-updater 的 `autoUpdater` 后可一键升级）
+
+## 开源协议
+
+本项目采用 [MIT License](LICENSE)：可以自由使用、修改、分发、商用，保留版权声明与许可声明即可。
+
+Copyright (c) 2026 Charon-star2021
